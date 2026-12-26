@@ -1,0 +1,41 @@
+cff-version: "1.2.0"
+message: "Please cite the paper when using its results, Python verifier or Lean 4 companion."
+type: software
+title: "Character Tables in Growing Rank and Fourier Transforms in Prescribed Bases"
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+version: "1.1.0"
+date-released: "2026-12-27"
+doi: "10.5281/zenodo.25668858"
+repository-code: "https://github.com/zxcipo753/character-tables-growing-rank-fourier-prescribed-bases"
+license: MIT
+keywords:
+  - finite general linear groups
+  - symmetric groups
+  - character tables
+  - Fourier transforms
+  - linear circuits
+  - matrix multiplication
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  status: preprint
+  title: "Character Tables in Growing Rank and Fourier Transforms in Prescribed Bases"
+  authors:
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+  year: 2026
+  month: 12
+  date-released: "2026-12-27"
+  doi: "10.5281/zenodo.25668858"

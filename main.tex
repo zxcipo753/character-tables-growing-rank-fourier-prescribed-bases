@@ -1462,9 +1462,19 @@ be insufficient for arithmetic circuits with data-independent products of interm
 
 The accompanying \texttt{verify.py} uses integers, rational numbers and
 explicit finite fields. Its assertions check finite identities and
-examples. The general character formulas, spectral inequalities, genericity
-arguments and asymptotic bounds are proved or cited in the text. There is
-no proof-assistant verification of this manuscript.
+examples.
+
+\lead{Formalization scope}
+The Lean~4 companion proves selected finite results, including the bound
+for \(u_d\) in~\eqref{eq:17}, the Walsh reconstruction in \sect{I.2}
+and the recovery of \(ZY\) from the commutator in Appendix~\ref{sec:G}.
+It derives the rank estimate underlying~\eqref{eq:25} for a single
+Vandermonde system with distinct nodes and prescribed moments, and the
+dimension estimates in \sect{G.3} and \sect{H.2} given the two bounds
+on total fiber codimension.
+The formalization leaves the general character formulas, spectral
+inequalities, genericity arguments, degeneration to individual fibers
+and asymptotic complexity bounds to the proofs and references in the text.
 
 \lead{Circuits and representations}
 The script checks the numerical margins in \S\S\ref{sec:3} and~\ref{sec:6},
@@ -4125,7 +4135,7 @@ an alternating class the centralizer order is at least half the symmetric centra
 These observations and~\eqref{eq:30} prove all the claimed bounded lower bounds.
 
 \section*{Author contributions and use of AI}
-Peiwei Wu and Qian Peng conceived the research program, formulated the algorithmic framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+Peiwei Wu and Qian Peng conceived the research program, formulated the algorithmic framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript preparation and editing.
 
 \phantomsection
 \addcontentsline{toc}{section}{References}

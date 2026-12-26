@@ -1,8 +1,14 @@
 # Character Tables in Growing Rank and Fourier Transforms in Prescribed Bases
 
-Peiwei Wu and Qian Peng · December 27, 2026
+[Peiwei Wu](https://orcid.org/0009-0008-3096-1669) and [Qian Peng](https://orcid.org/0009-0009-2486-2485) · December 27, 2026
 
-[Paper](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [MIT license](LICENSE)
+Version 1.1.0 · [Zenodo concept DOI 10.5281/zenodo.25668858](https://doi.org/10.5281/zenodo.25668858) · [Citation](CITATION.cff)
+
+[Paper](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Lean 4 companion](character-tables-growing-rank-lean4-l113.tar.xz) · [Checksums](SHA256SUMS.txt) · [MIT license](LICENSE)
+
+This version adds a [partial Lean 4 formalization](#lean-4-companion) of finite steps in the proofs. The mathematical results and proofs are unchanged.
+
+## Two transforms
 
 Write $N=|G|$ for the order of the group and $M=k(G)$ for its number of conjugacy classes. The full Fourier transform acts on $N$ coordinates. The ordinary character table acts on $M$ coordinates. The cost is the number of binary complex linear gates in an exact nonuniform circuit, with arbitrary reuse. The bounds below hold for forward and inverse transforms.
 
@@ -44,9 +50,47 @@ The logarithmic lower bounds use [Euclidean geometry in the asymptotic spectrum 
 
 The reductions to multiplication exponents are independent of their numerical evaluation. Using [the square multiplication preprint, Theorem 1.1](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf) gives the one-signal exponent $9/8$. Using [Vassilevska Williams, Theorem 1 and Corollary 2](https://people.csail.mit.edu/virgi/rectangularmultopt.pdf#page=2) gives the shared-prescription exponent $1+1/(8(1+2\theta))$ per signal. These are external inputs. The prescribed-basis power bounds concern exact targets.
 
+## Lean 4 companion
+
+Section 9 describes the scope of the formalization. The companion proves 87 theorems in ten mathematical modules. An eleventh module imports them all. The results include the short-period bound in (17), a formula for conjugacy classes in a central quotient, and the recovery of $ZY$ from the commutator in Appendix G. For (25), `Interpolation.masked_rank` handles one Vandermonde system. It assumes distinct nodes in each retained column and the prescribed moments for every row and shift in those columns before masking.
+
+Theorems 1–6 and the main appendix theorems remain outside the formalization. In particular, the proofs of the asymptotic circuit bounds still rely on the mathematical arguments and references in the paper.
+
+### Walsh rank in §I.2
+
+The four-term reconstruction in `Cube.completion` works over any field when the retained set $H$ meets every pair of bitwise complements in the same cube. The following three Walsh rank results all require characteristic zero (`[CharZero F]`) in the export. For the full Walsh matrix, `full_rank` gives $\operatorname{rank} W_k=2^k$. For the retained principal submatrix, `principal_rank` and its weighted specialization `low_rank_bound` give only the lower bound
+
+$$
+2^k \le 4\operatorname{rank} W_k[H,H].
+$$
+
+### Fiber dimensions in §§G.3 and H.2
+
+The entry “G.7–G.8 and H.5” in the archived `verification.json` uses subsection notation for equation numbers. The correct locations are **§G.3, equation (G7) and the dimension part of (G8)**, and **§H.2, the dimension part of (H5)**.
+
+The proofs in `Budget.lean` start with two arrays of fiber dimensions, each with total codimension at most $r$. The lemma `bad_mass` bounds the discarded mass. Under the size assumptions in `SCOPE.md`, `square_budget` and `rectangle_budget` give lower bounds of $H/100$ and $LN/200$ for the respective sums of squared dimensions. In §G.3 the block index already includes the independent copies, so the Lean parameter $J$ is one. In §H.2 it counts the signals sharing each prescription.
+
+The degeneration to individual fibers, the common projections and the multiplication-rank inequalities involving $2s+H+p$ in (G8) and (H5) remain outside Lean.
+
+### Verification record
+
+The [archive](character-tables-growing-rank-lean4-l113.tar.xz) preserves the audited `LEAN_BUNDLE/` directory, including the original manuscript in `reference/main.tex`. Use the [top-level source](main.tex) for the current Section 9. Inside the archive, `SCOPE.md` lists the hypotheses and exclusions by topic, `logs/statements.log` gives the signatures and `logs/axioms.log` records the axioms for each named declaration.
+
+The recorded remote run used Lean 4.35.0 and Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`. All 11 modules built and replayed. Both paranoid checkers accepted the proof export. `nanoda_bin` checked 24,228 declarations with zero errors. This total includes imported dependencies and generated declarations. The only exported axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Reproduce the checks
 
-Run the following commands from this directory with Python 3.8 or later and Tectonic installed.
+Verify the package and unpack the companion in a fresh directory containing the eight release files.
+
+~~~sh
+shasum -a 256 -c SHA256SUMS.txt
+tar -xJf character-tables-growing-rank-lean4-l113.tar.xz
+python3 -I -B LEAN_BUNDLE/check_bundle.py
+~~~
+
+The last command checks the inventory, the 47 entries in the inner manifest, the recorded results and the SHA-256 of the decompressed proof export. It uses only the Python standard library and does not replay the proofs.
+
+Run the finite checks and build the paper with Python 3.8 or later and Tectonic.
 
 ~~~sh
 OMP_NUM_THREADS=1 python3 verify.py
@@ -55,4 +99,4 @@ tectonic main.tex
 
 The deterministic verifier uses the Python standard library and requires assertions. A successful run exits with status 0 and ends with “All finite checks passed. Asymptotic estimates and spectral inputs are analytic.” The LaTeX file contains its figure and bibliography.
 
-Section 9 records the coverage. The symmetric tests run for $3\le n\le11$ with $r=\min(\lfloor\sqrt n\rfloor,\lfloor(n-1)/2\rfloor)$, and for $n\in\{10,11,12,13,18\}$ with $r=2$. The last case includes a four-element cube surviving parity selection. The script also checks finite orbit and quotient calculations, the two fixed torus coordinates at $q=3,4,5$, small character tables, composition of three transforms, feedback derivatives, commutator restrictions, mixed subspaces, exponent substitutions and circuit cuts. The general character formulas, formal-series arguments, rank inequalities and asymptotic claims are mathematical arguments or cited results.
+The symmetric tests run for $3\le n\le11$ with $r=\min(\lfloor\sqrt n\rfloor,\lfloor(n-1)/2\rfloor)$, and for $n\in\{10,11,12,13,18\}$ with $r=2$. The last case includes a four-element cube surviving parity selection. The script also checks finite orbit and quotient calculations, the two fixed torus coordinates at $q=3,4,5$, small character tables, composition of three transforms, feedback derivatives, commutator restrictions, mixed subspaces, exponent substitutions and circuit cuts. These computations are separate from the Lean proofs.
